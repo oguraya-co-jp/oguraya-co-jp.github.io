@@ -24,8 +24,12 @@
   <div class="grid">
     <button class="door" data-building="tiffany"><span class="no">01</span><span class="plate jp-name">ティファニー館<small>TIFFANY-KAN</small></span><span class="hint">ENTER <b>↗</b></span></button>
     <button class="door" data-building="ogura"><span class="no">02</span><span class="plate jp-name">小倉BLD<small>OGURA BLD.</small></span><span class="hint">ENTER <b>↗</b></span></button>
-    <button class="door" data-building="nexterra"><span class="no">03</span><span class="plate jp-name">ネクステラ橋本<small>NEXTERRA HASHIMOTO</small></span><span class="hint">ENTER <b>↗</b></span></button>
-    <button class="door" data-building="kanekura"><span class="no">04</span><span class="plate jp-name">宵灯橋本<small>TOMORI HASHIMOTO</small></span><span class="hint">ENTER <b>↗</b></span></button>
+    <button class="door" data-building="nexterra"><span class="no">03</span><svg class="door-logo nexterra-logo" viewBox="0 0 700 506" role="img" aria-label="ネクステラ橋本 NEXTERRA HASHIMOTO" xmlns="http://www.w3.org/2000/svg">
+      <defs><clipPath id="nexterraSymbol"><rect x="0" y="0" width="700" height="324"/></clipPath><clipPath id="nexterraWordmark"><rect x="0" y="324" width="700" height="182"/></clipPath><filter id="nexterraWhite" color-interpolation-filters="sRGB"><feFlood flood-color="#fff" result="white"/><feComposite in="white" in2="SourceAlpha" operator="in"/></filter></defs>
+      <image href="assets/nexterra/logo-display.png" width="700" height="506" clip-path="url(#nexterraSymbol)"/>
+      <image href="assets/nexterra/logo-display.png" width="700" height="506" clip-path="url(#nexterraWordmark)" filter="url(#nexterraWhite)"/>
+    </svg><span class="hint">ENTER <b>↗</b></span></button>
+    <button class="door" data-building="kanekura"><span class="no">04</span><img class="door-logo" src="assets/tomori/logo.webp" alt="宵灯橋本 TOMORI HASHIMOTO"><img class="door-puppy" src="assets/tomori/look-up.png" alt=""><span class="door-status">改修中</span><span class="hint">ENTER <b>↗</b></span></button>
   </div>
 </section>
 
@@ -46,10 +50,46 @@
     <button id="closeDetail" class="switcher-back" type="button">← 四棟一覧へ戻る</button>
   </div>
   <div class="detail-hero">
-    <div class="detail-name"><p id="detailNo" class="eyebrow"></p><h2 id="detailTitle"></h2><p id="detailLatin" class="detail-latin"></p><p class="detail-intro">建物の現在の表情を、写真でゆっくり辿る場所。</p></div>
-    <div class="photo-stage"><span class="photo-label">PHOTO 01 / FACADE</span><img id="dog" src="assets/dog/sleep.png" alt="写真準備中"><div class="coming">PHOTO<br>COMING SOON</div></div>
+    <div class="detail-name"><p id="detailNo" class="eyebrow"></p><h2 id="detailTitle"></h2><p id="detailLatin" class="detail-latin"></p><p class="detail-intro">建物の現在の表情を、写真でゆっくり辿る場所。</p>
+      <dl id="tiffanyInfo" class="tiffany-info" hidden>
+        <div><dt>所在地</dt><dd id="buildingAddress">青森市本町1丁目5-5</dd></div>
+        <div><dt>用途</dt><dd id="buildingUse">飲食ビル</dd></div>
+      </dl></div>
+    <div class="photo-stage"><span class="photo-label" id="photoLabel">PHOTO 01 / FACADE</span><img id="dog" src="assets/dog/sleep.png" alt="写真準備中"><div class="tomori-dream" aria-hidden="true"><img src="assets/tomori/dream-building.webp" alt=""></div><p class="tomori-dream-note">※わんこの想像した建物のイメージです。実際の完成予想図ではありません。</p><div class="coming">PHOTO<br>COMING SOON</div></div>
   </div>
   <div class="walk-section"><div class="walk-photo"><span>PHOTO 02 / ENTRANCE</span></div><div class="walk-copy"><p class="eyebrow">BUILDING PORTRAIT</p><p>写真と建物の記録は、少しずつ追加していきます。</p></div></div>
+  <section id="tiffanyTenants" class="tiffany-tenants" aria-labelledby="tenantsTitle" hidden>
+    <div class="tenant-heading"><p class="eyebrow">TENANTS</p><h3 id="tenantsTitle">テナント案内</h3></div>
+    <table class="tenant-table" aria-labelledby="tenantsTitle">
+      <thead><tr><th scope="col">階・区画</th><th scope="col">店舗名</th><th scope="col">業種</th></tr></thead>
+      <tbody id="tenantRows">
+          <tr><td><span class="floor">1階</span><span class="unit">101</span></td><th scope="row">活魚とわら焼き 地雷也</th><td class="tenant-type">居酒屋</td></tr>
+          <tr><td><span class="floor">2階</span><span class="unit">201</span></td><th scope="row">串焼きとおでん 笑顔亭 本町店</th><td class="tenant-type">居酒屋</td></tr>
+          <tr><td><span class="floor">3階</span><span class="unit">301</span></td><th scope="row">火の鳥</th><td class="tenant-type">スナック</td></tr>
+          <tr><td><span class="floor">3階</span><span class="unit">302</span></td><th scope="row">たちよりどころ逢喜</th><td class="tenant-type">ダイニングバー</td></tr>
+          <tr><td><span class="floor">3階</span><span class="unit">303</span></td><th scope="row">ねま～る</th><td class="tenant-type">スナック</td></tr>
+          <tr><td><span class="floor">4階</span><span class="unit">401</span></td><th scope="row">Bjin</th><td class="tenant-type">スナック</td></tr>
+          <tr><td><span class="floor">4階</span><span class="unit">402</span></td><th scope="row">Maαsa</th><td class="tenant-type">スナック</td></tr>
+          <tr><td><span class="floor">4階</span><span class="unit">403</span></td><th scope="row">Rent Room</th><td class="tenant-type">レンタルルーム</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="availability" class="tiffany-tenants availability" aria-labelledby="availabilityTitle" hidden>
+    <div class="tenant-heading"><p class="eyebrow">AVAILABLE SPACE</p><h3 id="availabilityTitle">空き店舗のご案内</h3></div>
+    <div id="nexterraVacancies" hidden>
+      <div class="vacancy-row"><div><strong>202号室</strong><p>2027年1月中旬 改修完了予定</p></div><span>改修中・募集中</span></div>
+      <div class="vacancy-row"><div><strong>203号室</strong><p>2027年1月末 改修完了予定</p></div><span>改修中・募集中</span></div>
+    </div>
+    <div id="tomoriVacancies" hidden><p class="availability-note">2027年春、改修完了予定。募集の詳細は準備中です。</p></div>
+    <section class="leasing-contact" aria-labelledby="leasingContactTitle">
+      <p class="eyebrow">LEASING INQUIRIES</p>
+      <h4 id="leasingContactTitle">テナント募集に関するお問い合わせ</h4>
+      <p class="leasing-description">募集区画・賃貸条件等は管理会社へお問い合わせください。</p>
+      <p class="leasing-company">株式会社Vステージ</p>
+      <a class="leasing-phone" href="tel:0177727995" aria-label="株式会社Vステージ 017-772-7995 に電話する"><span aria-hidden="true">☎</span> 017-772-7995</a>
+      <a class="leasing-web" href="https://vstage.co.jp/" target="_blank" rel="noopener noreferrer">Vステージ公式ホームページ <span aria-hidden="true">↗</span></a>
+    </section>
+  </section>
   <div class="detail-nav"><button id="backBottom" type="button">← 四棟へ戻る</button><button id="nextBuilding" type="button">次の建物 →</button></div>
 </section>
 
