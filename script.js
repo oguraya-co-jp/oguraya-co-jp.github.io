@@ -9,6 +9,18 @@ const data={
     ['1階','101','ohana','居酒屋'],['1階','102','うっかり居酒屋 浜','居酒屋'],['1階','103','Liberty十Base','バー'],['2階','201','BAR 天音','バー・ボイストレーニング教室']]},
   kanekura:{no:'04',title:'宵灯橋本',latin:'TOMORI HASHIMOTO',photo:'assets/tomori/supervisor.webp',alt:'ヘルメットと設計図を持つ工事監督わんこのイラスト',label:'RENOVATION / 2027 SPRING',address:'青森市橋本1丁目2-5',use:'飲食ビル（予定）',intro:'新しい灯りをともす準備をしています。2027年春の改修完了を予定しています。',tenants:[]}
 };
+const mapPoints={tiffany:'40.8253026,140.7483313',ogura:'40.8257158,140.7245408',nexterra:'ネクステラ橋本 青森市橋本1丁目6-13',kanekura:'40.824779,140.751206'};
+function updateAccess(key){
+  const d=data[key],point=encodeURIComponent(mapPoints[key]);
+  document.querySelector('#accessAddress').textContent=d.address;
+  const map=document.createElement('iframe');
+  map.title=d.title+'の所在地（Google マップ）';
+  map.loading='lazy';map.referrerPolicy='no-referrer-when-downgrade';map.allowFullscreen=true;
+  map.width='100%';map.height='300';
+  map.src='https://www.google.com/maps?q='+point+'&z=17&output=embed&hl=ja';
+  document.querySelector('#accessMap').replaceChildren(map);
+  document.querySelector('#accessLink').href='https://www.google.com/maps/search/?api=1&query='+point;
+}
 const keys=Object.keys(data),section=document.querySelector('.buildings'),detail=document.querySelector('#detail');
 const switcher=document.querySelector('#switcherPanel'),switchBtn=document.querySelector('#buildingSwitcher');
 let currentKey=null;
@@ -36,8 +48,9 @@ function openBuilding(key,smooth=true){const d=data[key];currentKey=key;document
   document.querySelector('#availability').hidden=!hasVacancies;
   document.querySelector('#nexterraVacancies').hidden=key!=='nexterra';
   document.querySelector('#tomoriVacancies').hidden=key!=='kanekura';
+  updateAccess(key);
   section.hidden=true;detail.hidden=false;closeSwitcher();window.scrollTo({top:detail.offsetTop,behavior:smooth?'smooth':'auto'});history.replaceState(null,'',`#${key}`)}
-function closeDetail(){detail.hidden=true;section.hidden=false;closeSwitcher();history.replaceState(null,'','#buildings');setTimeout(()=>section.scrollIntoView({behavior:'smooth'}),20)}
+function closeDetail(){detail.hidden=true;document.querySelector('#accessMap').replaceChildren();section.hidden=false;closeSwitcher();history.replaceState(null,'','#buildings');setTimeout(()=>section.scrollIntoView({behavior:'smooth'}),20)}
 function moveBuilding(delta){const i=keys.indexOf(currentKey);openBuilding(keys[(i+delta+keys.length)%keys.length],false)}
 function toggleSwitcher(){const opening=switcher.hidden;switcher.hidden=!opening;switchBtn.setAttribute('aria-expanded',String(opening))}
 function closeSwitcher(){switcher.hidden=true;switchBtn?.setAttribute('aria-expanded','false')}

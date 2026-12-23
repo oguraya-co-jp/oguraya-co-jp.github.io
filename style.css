@@ -354,3 +354,15 @@ body{font-size:17px}
  .vacancy-row>div{min-width:0}
  .leasing-phone{font-size:21px}
 }
+
+/* ACCESS */
+.building-access{padding:36px 0 40px;min-width:0}
+.building-access .tenant-heading{margin-bottom:16px}
+.access-address{font-size:16px;color:var(--ink);line-height:1.8;margin:0 0 14px;overflow-wrap:anywhere}
+.access-map{width:100%;height:250px;background:var(--paper2);border:1px solid var(--line);box-sizing:border-box;overflow:hidden}
+.access-map iframe{display:block;width:100%;height:100%;border:0}
+.access-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;max-width:100%;min-height:46px;margin-top:14px;padding:10px 18px;border:1px solid var(--green);background:var(--paper);color:var(--green-text);font-size:15px;line-height:1.5;text-decoration:none;text-align:center}
+.access-link:hover,.access-link:focus-visible{background:var(--green);color:var(--white)}
+.access-link:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+@media(min-width:768px){.building-access{padding:44px 5% 64px}.access-map{height:300px}}
+@media(max-width:767px){.access-link{width:100%}}
